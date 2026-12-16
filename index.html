@@ -3,197 +3,239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Smart Study BD — স্কুল, কলেজ ও বিশ্ববিদ্যালয়ের শিক্ষার্থীদের জন্য নোট, কুইজ ও পরীক্ষার প্রস্তুতি।">
-<title>Smart Study BD | শিক্ষার সহজ ঠিকানা</title>
+<title>মুক্তিযুদ্ধ MCQ পরীক্ষা | Smart Study BD</title>
 <style>
-:root{--ink:#142b4a;--blue:#1769aa;--sky:#eaf4ff;--paper:#f7f9fc;--muted:#607086;--line:#e1e8f0;--gold:#f5b942}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:#26364a;font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.65}
-header{background:var(--ink);color:#fff;padding:15px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.brand{font-size:23px;font-weight:800;letter-spacing:.2px}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#eaf4ff;text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}
-.hero{padding:58px 5% 50px;text-align:center;background:linear-gradient(130deg,#e5f2ff,#fff 65%,#fdf7e9)}.hero-inner{max-width:850px;margin:auto}.eyebrow{color:var(--blue);font-weight:700}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;color:var(--ink);margin:10px 0}.hero p{color:var(--muted);max-width:680px;margin:12px auto 24px}
-.search{max-width:580px;margin:auto;display:flex;background:white;border:1px solid #d5e2ef;border-radius:12px;overflow:hidden;box-shadow:0 8px 25px #142b4a10}.search input{flex:1;min-width:0;border:0;padding:14px;font-size:16px;outline:none}.search button,.btn{border:0;background:var(--blue);color:#fff;padding:12px 18px;font-weight:700;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}.search button{border-radius:0}
-main{max-width:1120px;margin:auto;padding:35px 5% 55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-top:10px}.section-head h2{margin:0;color:var(--ink);font-size:25px}.section-head p{margin:0;color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:17px;margin:18px 0 36px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 18px #142b4a08}.card .emoji{font-size:30px}.card h3{color:var(--ink);margin:7px 0}.card p{font-size:14px;color:var(--muted);margin:0 0 13px}.card a{font-size:14px}
-.resource{display:flex;flex-direction:column;align-items:flex-start}.tag{font-size:12px;background:var(--sky);color:var(--blue);padding:3px 9px;border-radius:30px;font-weight:700}
-.notice{background:#fff8e8;border-left:4px solid var(--gold);border-radius:9px;padding:15px 18px;margin:25px 0}.quiz{background:#fff;border:1px solid var(--line);padding:22px;border-radius:15px;margin-top:18px}.quiz button{margin:6px 6px 0 0;background:#edf4fb;color:var(--ink);border:1px solid #d5e2ef;padding:9px 13px;border-radius:8px;cursor:pointer}.quiz button:hover{background:var(--sky)}#feedback{font-weight:700;margin-top:10px}
-footer{background:var(--ink);color:#dce8f3;text-align:center;padding:27px 5%;font-size:14px}footer a{color:#fff}
-.empty{display:none;color:var(--muted);padding:12px}
-.quiz-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-.quiz-controls select{padding:10px;border:1px solid #cbd8e6;border-radius:8px;background:#fff;font:inherit}
-.timer-box{margin:12px 0;padding:10px 14px;background:#fff8e8;border:1px solid #f0d69a;border-radius:9px;font-weight:800;color:#7a4b00;display:inline-block}
-.timer-box.warning{background:#fff0ed;border-color:#e6a69a;color:#a33120}
-.exam-summary{background:#edf6ff;border:1px solid #cfe2f5;padding:15px;border-radius:10px;margin-top:12px}
-.quiz-controls .start-btn,.quiz .next-btn{background:var(--blue);color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:700}
-.question-card{border-top:1px solid var(--line);padding:16px 0}
-.question-meta{color:var(--muted);font-size:13px}
-.option{display:block;width:100%;text-align:left;margin:8px 0!important;padding:11px 13px!important;background:#f5f8fc!important;border:1px solid #dce5ef!important;color:var(--ink)!important}
-.option:disabled{cursor:default;opacity:1}
-.option.correct{background:#e6f6ed!important;border-color:#329b64!important}
-.option.wrong{background:#fff0ed!important;border-color:#d66b58!important}
-#resultArea{font-weight:700;margin-top:14px}
-.bank-note{font-size:13px;color:var(--muted);margin-top:12px}
-.progress{height:8px;background:#e8eef5;border-radius:20px;overflow:hidden;margin:10px 0}
-.progress span{display:block;height:100%;background:var(--blue);width:0}
-@media(max-width:620px){.quiz-controls{align-items:stretch}.quiz-controls label{width:100%}.quiz-controls select,.quiz-controls button{width:100%}}
-@media(max-width:620px){header{justify-content:center;text-align:center}nav{justify-content:center;gap:12px}.hero{padding:42px 5%}.search button{padding:12px}.section-head h2{font-size:22px}}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f1f5f9;color:#172033;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ line-height:1.8
+}
+header{
+ background:linear-gradient(120deg,#006a4e,#003d2c);
+ color:white;text-align:center;padding:28px 15px
+}
+header h1{margin:0;font-size:27px}
+.container{max-width:850px;margin:22px auto;padding:0 14px}
+.info,.question,.result{
+ background:white;padding:18px;margin-bottom:15px;
+ border-radius:10px;box-shadow:0 2px 8px #0001
+}
+.info{text-align:center}
+.progress{
+ height:9px;background:#e2e8f0;border-radius:10px;
+ overflow:hidden;margin:12px 0
+}
+#bar{height:100%;width:0;background:#00966d;transition:.3s}
+.question h3{font-size:17px;margin-top:0}
+.option{
+ display:block;padding:11px 13px;margin:9px 0;
+ border:1px solid #dbe3eb;border-radius:8px;
+ cursor:pointer;background:#fff
+}
+.option:hover{background:#ecfdf5}
+.option input{margin-right:8px}
+.option:has(input:checked){
+ border-color:#00865e;background:#eafff5
+}
+button{
+ border:0;border-radius:8px;padding:12px 22px;
+ font-size:16px;cursor:pointer;margin:8px 4px
+}
+.primary{background:#007a55;color:white}
+.secondary{background:#e2e8f0;color:#172033}
+button:disabled{opacity:.5;cursor:not-allowed}
+#result{display:none}
+.score{font-size:34px;color:#007a55;font-weight:bold}
+.correct{color:#008451;font-weight:bold}
+.wrong{color:#dc2626;font-weight:bold}
+.explanation{
+ border-top:1px solid #eee;padding-top:12px;margin-top:12px
+}
+footer{
+ background:#003d2c;color:white;text-align:center;padding:18px
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">📘 Smart Study BD</div>
-  <nav aria-label="প্রধান মেনু">
-    <a href="#home">হোম</a><a href="#subjects">শিক্ষার বিভাগ</a><a href="#resources">স্টাডি রিসোর্স</a><a href="#quiz">অনলাইন পরীক্ষা</a><a href="#about">আমাদের সম্পর্কে</a>
-  </nav>
-</header>
-<section class="hero" id="home">
-  <div class="hero-inner">
-    <div class="eyebrow">শিক্ষার সহজ ঠিকানা</div>
-    <h1>শেখা হোক আরও সহজ</h1>
-    <p>স্কুল, কলেজ ও বিশ্ববিদ্যালয়ের শিক্ষার্থীদের জন্য বিষয়ভিত্তিক নোট, অনুশীলন ও পরীক্ষার প্রস্তুতি—এক জায়গায়।</p>
-    <div class="search"><input id="searchInput" type="search" placeholder="যেমন: বাংলা, গণিত, ইংরেজি..." aria-label="শিক্ষাসামগ্রী খুঁজুন"><button onclick="searchCards()">খুঁজুন</button></div>
-  </div>
-</section>
-<main>
-  <section id="subjects">
-    <div class="section-head"><h2>📚 শিক্ষার বিভাগ</h2><p>নিজের শ্রেণি বা প্রয়োজন অনুযায়ী বেছে নাও</p></div>
-    <div class="grid searchable">
-      <article class="card"><div class="emoji">🏫</div><h3>স্কুল</h3><p>৬ষ্ঠ–১০ম শ্রেণির পাঠ্যবিষয়, অনুশীলন ও প্রস্তুতি।</p><span class="tag">মাধ্যমিক</span></article>
-      <article class="card"><div class="emoji">🎓</div><h3>কলেজ</h3><p>একাদশ–দ্বাদশ শ্রেণির বিষয়ভিত্তিক সহায়তা।</p><span class="tag">উচ্চমাধ্যমিক</span></article>
-      <article class="card"><div class="emoji">📖</div><h3>অনার্স ও বিশ্ববিদ্যালয়</h3><p>বিভিন্ন বিভাগের নোট, ধারণা ও পরীক্ষার প্রস্তুতি।</p><span class="tag">উচ্চশিক্ষা</span></article>
-      <article class="card"><div class="emoji">🧠</div><h3>ভর্তি ও চাকরির প্রস্তুতি</h3><p>বাংলা, ইংরেজি, গণিত ও সাধারণ জ্ঞান অনুশীলন।</p><span class="tag">প্রস্তুতি</span></article>
-    </div>
-    <p class="empty" id="emptyMessage">এই শব্দের সঙ্গে মেলে এমন বিভাগ পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজে দেখো।</p>
-  </section>
-  <section id="resources">
-    <div class="section-head"><h2>📝 স্টাডি রিসোর্স</h2><p>ধাপে ধাপে আরও কনটেন্ট যোগ করা যাবে</p></div>
-    <div class="grid searchable">
-      <article class="card resource"><span class="emoji">📒</span><h3>বিষয়ভিত্তিক নোট</h3><p>সহজ ভাষায় অধ্যায়ভিত্তিক পড়ার উপকরণ।</p><span class="tag">শিগগিরই</span></article>
-      <article class="card resource"><span class="emoji">❓</span><h3>MCQ অনুশীলন</h3><p>নিজের প্রস্তুতি যাচাইয়ের জন্য বহুনির্বাচনী প্রশ্ন।</p><span class="tag">নমুনা কুইজ নিচে</span></article>
-      <article class="card resource"><span class="emoji">🧾</span><h3>মডেল টেস্ট</h3><p>পরীক্ষার আগে সময় ধরে অনুশীলনের ব্যবস্থা।</p><span class="tag">শিগগিরই</span></article>
-      <article class="card resource"><span class="emoji">📢</span><h3>শিক্ষা আপডেট</h3><p>রুটিন, ভর্তি ও শিক্ষাসংক্রান্ত বিজ্ঞপ্তি।</p><span class="tag">শিগগিরই</span></article>
-    </div>
-  </section>
-  <section id="quiz">
-    <div class="section-head"><h2>🧩 অনলাইন MCQ পরীক্ষা</h2><p>প্রশ্ন ব্যাংক থেকে অনুশীলন করো</p></div>
-    <div class="quiz">
-      <div class="quiz-controls">
-        <label for="examType"><strong>পরীক্ষার ধরন:</strong></label>
-        <select id="examType"><option value="সব ধরনের চাকরি">সব ধরনের চাকরি</option><option value="BCS">BCS</option><option value="ব্যাংক">ব্যাংক</option><option value="সরকারি চাকরি">সরকারি চাকরি</option><option value="প্রাথমিক শিক্ষক">প্রাথমিক শিক্ষক</option><option value="NTRCA">NTRCA</option><option value="বেসরকারি চাকরি">বেসরকারি চাকরি</option></select>
-        <label for="subjectSelect"><strong>বিষয় নির্বাচন:</strong></label>
-        <select id="subjectSelect">
-          <option value="all">সব বিষয়</option>
-          <option value="বাংলা">বাংলা</option>
-          <option value="ইংরেজি">ইংরেজি</option>
-          <option value="সাধারণ জ্ঞান">সাধারণ জ্ঞান</option>
-          <option value="গণিত">গণিত</option>
-          <option value="বিজ্ঞান">বিজ্ঞান</option>
-        </select>
-        <label for="questionCount"><strong>প্রশ্নের সংখ্যা:</strong></label>
-        <select id="questionCount">
-          <option value="5">৫টি</option><option value="10" selected>১০টি</option><option value="15">১৫টি</option><option value="20">২০টি</option><option value="30">৩০টি</option>
-        </select>
-        <label for="timeLimit"><strong>সময়:</strong></label><select id="timeLimit"><option value="10">১০ মিনিট</option><option value="20" selected>২০ মিনিট</option><option value="30">৩০ মিনিট</option><option value="60">৬০ মিনিট</option></select>
-        <button class="start-btn" onclick="startExam()">পরীক্ষা শুরু</button>
-      </div>
-      <div id="examArea" aria-live="polite">
-        <p>বিষয় ও প্রশ্নের সংখ্যা নির্বাচন করে <strong>পরীক্ষা শুরু</strong> চাপো। প্রতিবার প্রশ্ন ব্যাংক থেকে এলোমেলো প্রশ্ন আসবে।</p>
-      </div>
-      <div id="resultArea" aria-live="polite"></div>
-    </div>
-    <p class="bank-note">বর্তমান ডেমো প্রশ্ন ব্যাংকে ৩০টি নমুনা MCQ রয়েছে। পরীক্ষার ধরন বেছে নেওয়া যায়, তবে প্রশ্নগুলো এখনো সাধারণ নমুনা; প্রতিটি নিয়োগ পরীক্ষার আলাদা যাচাইকৃত প্রশ্নব্যাংক ধাপে ধাপে যোগ করতে হবে। সময় গণনা ও সময় শেষে স্বয়ংক্রিয় জমা কাজ করে। এটি এই ব্রাউজারে চলা প্রাথমিক সংস্করণ; অনলাইনে সবার ফলাফল সংরক্ষণ ও অ্যাডমিন প্যানেল চালু করতে পরে সার্ভার/ডেটাবেজ যুক্ত করতে হবে।</p>
-  </section>
-  <div class="notice"><strong>গুরুত্বপূর্ণ:</strong> শিক্ষাসামগ্রী প্রকাশের আগে তথ্য যাচাই করো। অন্যের বই, নোট, ছবি বা প্রশ্নপত্র অনুমতি ছাড়া কপি করে প্রকাশ কোরো না।</div>
-  <section id="about"><div class="section-head"><h2>ℹ️ Smart Study BD সম্পর্কে</h2></div><p>Smart Study BD শিক্ষার্থীদের শেখা ও পরীক্ষার প্রস্তুতিতে সহায়তার জন্য তৈরি একটি শিক্ষামূলক ওয়েবসাইট। এখানে নির্ভরযোগ্য নোট, অনুশীলন ও শিক্ষাসংক্রান্ত তথ্য যুক্ত করা হবে।</p><p><strong>যোগাযোগ:</strong> এখানে তোমার ইমেইল বা যোগাযোগের তথ্য যোগ করো।</p></section>
-</main>
-<footer>© 2026 Smart Study BD · শিক্ষার সহজ ঠিকানা<br>শিক্ষার উপকরণ ব্যবহার করার আগে উৎস ও তথ্য যাচাই করে নাও।</footer>
-<script>
-function searchCards(){
- const q=document.getElementById('searchInput').value.trim().toLowerCase();
- const cards=[...document.querySelectorAll('.searchable .card')];let shown=0;
- cards.forEach(c=>{const match=!q||c.innerText.toLowerCase().includes(q);c.style.display=match?'':'none';if(match)shown++;});
- document.getElementById('emptyMessage').style.display=shown?'none':'block';
-}
-document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchCards()});
 
-const questionBank = [
-{ s:'বাংলা', q:'বাংলা ভাষার আদি নিদর্শন কোনটি?', o:['চর্যাপদ','শ্রীকৃষ্ণকীর্তন','মঙ্গলকাব্য','গীতাঞ্জলি'], a:0 },
-{ s:'বাংলা', q:'‘সোনার তরী’ কাব্যগ্রন্থের রচয়িতা কে?', o:['কাজী নজরুল ইসলাম','রবীন্দ্রনাথ ঠাকুর','জসীমউদ্‌দীন','জীবনানন্দ দাশ'], a:1 },
-{ s:'বাংলা', q:'‘বিদ্রোহী’ কবিতার কবি কে?', o:['সুকান্ত ভট্টাচার্য','মাইকেল মধুসূদন দত্ত','কাজী নজরুল ইসলাম','রবীন্দ্রনাথ ঠাকুর'], a:2 },
-{ s:'বাংলা', q:'‘পদ্মা নদীর মাঝি’ উপন্যাসের লেখক কে?', o:['মানিক বন্দ্যোপাধ্যায়','বিভূতিভূষণ বন্দ্যোপাধ্যায়','শরৎচন্দ্র চট্টোপাধ্যায়','তারাশঙ্কর বন্দ্যোপাধ্যায়'], a:0 },
-{ s:'বাংলা', q:'‘অগ্নিবীণা’ কার কাব্যগ্রন্থ?', o:['রবীন্দ্রনাথ ঠাকুর','কাজী নজরুল ইসলাম','জসীমউদ্‌দীন','সুকান্ত ভট্টাচার্য'], a:1 },
-{ s:'বাংলা', q:'‘নীলদর্পণ’ নাটকের রচয়িতা কে?', o:['দীনবন্ধু মিত্র','গিরিশচন্দ্র ঘোষ','মুনীর চৌধুরী','দ্বিজেন্দ্রলাল রায়'], a:0 },
-{ s:'ইংরেজি', q:'What is the plural form of “child”?', o:['Childs','Childes','Children','Childrens'], a:2 },
-{ s:'ইংরেজি', q:'Choose the correct spelling.', o:['Enviroment','Environment','Envirenment','Environmant'], a:1 },
-{ s:'ইংরেজি', q:'What is the antonym of “ancient”?', o:['Old','Historic','Modern','Past'], a:2 },
-{ s:'ইংরেজি', q:'Which one is a noun?', o:['Beautiful','Quickly','Honesty','Run'], a:2 },
-{ s:'ইংরেজি', q:'Choose the correct article: He is _ honest man.', o:['a','an','the','no article'], a:1 },
-{ s:'ইংরেজি', q:'What is the past form of “go”?', o:['Goed','Gone','Went','Going'], a:2 },
-{ s:'সাধারণ জ্ঞান', q:'বাংলাদেশের জাতীয় ফুল কোনটি?', o:['গোলাপ','শাপলা','জবা','বেলি'], a:1 },
-{ s:'সাধারণ জ্ঞান', q:'বাংলাদেশের স্বাধীনতা দিবস কবে?', o:['২১ ফেব্রুয়ারি','২৬ মার্চ','১৬ ডিসেম্বর','৭ মার্চ'], a:1 },
-{ s:'সাধারণ জ্ঞান', q:'বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায় অবস্থিত?', o:['সাভার','মিরপুর','টঙ্গী','কুমিল্লা'], a:0 },
-{ s:'সাধারণ জ্ঞান', q:'জাতিসংঘ প্রতিষ্ঠিত হয় কত সালে?', o:['১৯৪৫','১৯৪৭','১৯৫২','১৯৬৫'], a:0 },
-{ s:'সাধারণ জ্ঞান', q:'বাংলাদেশের মুদ্রার নাম কী?', o:['রুপি','টাকা','দিনার','রিয়াল'], a:1 },
-{ s:'সাধারণ জ্ঞান', q:'বিশ্ব পরিবেশ দিবস পালিত হয় কবে?', o:['৫ জুন','৮ মার্চ','১ মে','১০ ডিসেম্বর'], a:0 },
-{ s:'গণিত', q:'১২ × ৮ = কত?', o:['৮৬','৯২','৯৬','১০৮'], a:2 },
-{ s:'গণিত', q:'২০০-এর ২৫% কত?', o:['২৫','৪০','৫০','৭৫'], a:2 },
-{ s:'গণিত', q:'একটি ত্রিভুজের তিন কোণের সমষ্টি কত?', o:['৯০°','১৮০°','২৭০°','৩৬০°'], a:1 },
-{ s:'গণিত', q:'৩/৪-এর দশমিক রূপ কোনটি?', o:['০.২৫','০.৫০','০.৭৫','১.২৫'], a:2 },
-{ s:'গণিত', q:'১৫ ও ২০-এর গ.সা.গু কত?', o:['৩','৫','১০','৬০'], a:1 },
-{ s:'গণিত', q:'বর্গক্ষেত্রের বাহু ৫ সেমি হলে ক্ষেত্রফল কত?', o:['১০ বর্গসেমি','২০ বর্গসেমি','২৫ বর্গসেমি','৩০ বর্গসেমি'], a:2 },
-{ s:'বিজ্ঞান', q:'উদ্ভিদ সালোকসংশ্লেষণের সময় কোন গ্যাস গ্রহণ করে?', o:['অক্সিজেন','কার্বন ডাই-অক্সাইড','নাইট্রোজেন','হাইড্রোজেন'], a:1 },
-{ s:'বিজ্ঞান', q:'মানবদেহে রক্ত পাম্প করে কোন অঙ্গ?', o:['ফুসফুস','যকৃত','হৃৎপিণ্ড','বৃক্ক'], a:2 },
-{ s:'বিজ্ঞান', q:'পানির রাসায়নিক সংকেত কী?', o:['CO₂','O₂','H₂O','NaCl'], a:2 },
-{ s:'বিজ্ঞান', q:'পৃথিবীর প্রাকৃতিক উপগ্রহ কোনটি?', o:['মঙ্গল','চাঁদ','সূর্য','শুক্র'], a:1 },
-{ s:'বিজ্ঞান', q:'মানবদেহের সবচেয়ে বড় অঙ্গ কোনটি?', o:['হৃদপিণ্ড','যকৃত','ত্বক','ফুসফুস'], a:2 },
-{ s:'বিজ্ঞান', q:'স্বাভাবিক বায়ুচাপে পানি কত ডিগ্রি সেলসিয়াসে ফুটে?', o:['০°','৫০°','১০০°','১২০°'], a:2 }
+<header>
+<h1>বাংলাদেশের মুক্তিযুদ্ধ MCQ</h1>
+<p>Smart Study BD | অনলাইন মডেল টেস্ট</p>
+</header>
+
+<div class="container">
+
+<div class="info">
+<h2>মুক্তিযুদ্ধ বিষয়ক পরীক্ষা</h2>
+<p>মোট প্রশ্ন: ৫০ | পূর্ণমান: ৫০ | সময়: ৩০ মিনিট</p>
+<p>প্রতিটি প্রশ্নের সঠিক উত্তরে ১ নম্বর।</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="progressText">উত্তর দেওয়া হয়েছে: ০/৫০</p>
+</div>
+
+<div id="quiz"></div>
+
+<div style="text-align:center">
+<button class="primary" onclick="submitQuiz()" id="submitBtn">
+পরীক্ষা জমা দিন
+</button>
+<button class="secondary" onclick="resetQuiz()">
+আবার পরীক্ষা দিন
+</button>
+</div>
+
+<div class="result" id="result">
+<h2>পরীক্ষার ফলাফল</h2>
+<div class="score" id="score"></div>
+<p id="details"></p>
+<h3>উত্তরের বিস্তারিত ফলাফল</h3>
+<div id="review"></div>
+</div>
+
+</div>
+
+<footer>
+<h3>Smart Study BD</h3>
+<p>জ্ঞান অর্জন হোক সহজ ও আনন্দময়।</p>
+</footer>
+
+<script>
+const questions = [
+["বাংলাদেশের মুক্তিযুদ্ধ কত সালে সংঘটিত হয়?",["১৯৫২","১৯৬৯","১৯৭১","১৯৭৫"],2,"বাংলাদেশের মুক্তিযুদ্ধ ১৯৭১ সালে সংঘটিত হয়।"],
+["বাংলাদেশের স্বাধীনতা দিবস কবে?",["২১ ফেব্রুয়ারি","২৬ মার্চ","১৬ ডিসেম্বর","৭ মার্চ"],1,"২৬ মার্চ বাংলাদেশের স্বাধীনতা দিবস।"],
+["বাংলাদেশের বিজয় দিবস কবে?",["২৬ মার্চ","১৪ ডিসেম্বর","১৬ ডিসেম্বর","৭ মার্চ"],2,"১৬ ডিসেম্বর ১৯৭১ বাংলাদেশ চূড়ান্ত বিজয় অর্জন করে।"],
+["ঐতিহাসিক ৭ মার্চের ভাষণ কে দিয়েছিলেন?",["তাজউদ্দীন আহমদ","শেখ মুজিবুর রহমান","সৈয়দ নজরুল ইসলাম","এম এ জি ওসমানী"],1,"বঙ্গবন্ধু শেখ মুজিবুর রহমান ৭ মার্চের ভাষণ দেন।"],
+["৭ মার্চের ভাষণ কোথায় দেওয়া হয়েছিল?",["পল্টন ময়দান","লালদীঘি ময়দান","রেসকোর্স ময়দান","সোহরাওয়ার্দী হল"],2,"তৎকালীন রেসকোর্স ময়দানে ভাষণটি দেওয়া হয়।"],
+["৭ মার্চের ভাষণ কত সালে ইউনেস্কোর স্বীকৃতি পায়?",["২০১৫","২০১৬","২০১৭","২০১৮"],2,"২০১৭ সালে ইউনেস্কোর Memory of the World স্বীকৃতি পায়।"],
+["অপারেশন সার্চলাইট কবে শুরু হয়?",["৭ মার্চ","২৫ মার্চ","২৬ মার্চ","১৬ ডিসেম্বর"],1,"১৯৭১ সালের ২৫ মার্চ রাতে অভিযানটি শুরু হয়।"],
+["মুজিবনগর সরকার কবে গঠিত হয়?",["৭ মার্চ","১০ এপ্রিল","১৭ এপ্রিল","২৬ মার্চ"],1,"১০ এপ্রিল ১৯৭১ অস্থায়ী সরকার গঠিত হয়।"],
+["মুজিবনগর সরকার কবে শপথ গ্রহণ করে?",["১০ এপ্রিল","১৪ এপ্রিল","১৭ এপ্রিল","২৬ মার্চ"],2,"১৭ এপ্রিল ১৯৭১ শপথ গ্রহণ অনুষ্ঠিত হয়।"],
+["মুজিবনগর সরকারের অস্থায়ী রাষ্ট্রপতি কে ছিলেন?",["তাজউদ্দীন আহমদ","সৈয়দ নজরুল ইসলাম","এম মনসুর আলী","এম এ জি ওসমানী"],1,"সৈয়দ নজরুল ইসলাম অস্থায়ী রাষ্ট্রপতি ছিলেন।"],
+["মুজিবনগর সরকারের প্রধানমন্ত্রী কে ছিলেন?",["তাজউদ্দীন আহমদ","কামারুজ্জামান","এম মনসুর আলী","খন্দকার মোশতাক"],0,"তাজউদ্দীন আহমদ প্রধানমন্ত্রী ছিলেন।"],
+["মুজিবনগর সরকারের অর্থমন্ত্রী কে ছিলেন?",["সৈয়দ নজরুল ইসলাম","এম মনসুর আলী","এ এইচ এম কামারুজ্জামান","তাজউদ্দীন আহমদ"],1,"ক্যাপ্টেন এম মনসুর আলী অর্থমন্ত্রীর দায়িত্ব পালন করেন।"],
+["মুজিবনগর সরকারের স্বরাষ্ট্রমন্ত্রী কে ছিলেন?",["এ এইচ এম কামারুজ্জামান","তাজউদ্দীন আহমদ","এম মনসুর আলী","খন্দকার মোশতাক"],0,"এ এইচ এম কামারুজ্জামান স্বরাষ্ট্রমন্ত্রী ছিলেন।"],
+["মুক্তিযুদ্ধের প্রধান সেনাপতি কে ছিলেন?",["জিয়াউর রহমান","এম এ জি ওসমানী","খালেদ মোশাররফ","কে এম শফিউল্লাহ"],1,"জেনারেল এম এ জি ওসমানী মুক্তিবাহিনীর প্রধান সেনাপতি ছিলেন।"],
+["মুক্তিযুদ্ধের সময় বাংলাদেশকে কয়টি সেক্টরে ভাগ করা হয়েছিল?",["৯টি","১০টি","১১টি","১২টি"],2,"মুক্তিযুদ্ধ পরিচালনার জন্য ১১টি সেক্টর গঠন করা হয়।"],
+["মুক্তিযুদ্ধের ১০ নম্বর সেক্টর কিসের জন্য নির্ধারিত ছিল?",["স্থলযুদ্ধ","নৌ-কমান্ডো","বিমান বাহিনী","প্রশাসন"],1,"১০ নম্বর সেক্টর ছিল নৌ-কমান্ডো ও বিশেষ অভিযানের জন্য।"],
+["২ নম্বর সেক্টরের কমান্ডার কে ছিলেন?",["মেজর খালেদ মোশাররফ","মেজর জিয়াউর রহমান","মেজর আবু তাহের","মেজর শফিউল্লাহ"],0,"মেজর খালেদ মোশাররফ ২ নম্বর সেক্টরের কমান্ডার ছিলেন।"],
+["৩ নম্বর সেক্টরের কমান্ডার কে ছিলেন?",["মেজর আবু তাহের","মেজর কে এম শফিউল্লাহ","মেজর মঞ্জুর","মেজর জিয়াউর রহমান"],1,"মেজর কে এম শফিউল্লাহ প্রথমদিকে ৩ নম্বর সেক্টরের কমান্ডার ছিলেন।"],
+["১১ নম্বর সেক্টরের কমান্ডার কে ছিলেন?",["মেজর আবু তাহের","মেজর খালেদ মোশাররফ","মেজর মঞ্জুর","মেজর জিয়াউর রহমান"],0,"মেজর আবু তাহের ১১ নম্বর সেক্টরের কমান্ডার ছিলেন।"],
+["জেড ফোর্সের অধিনায়ক কে ছিলেন?",["খালেদ মোশাররফ","জিয়াউর রহমান","কে এম শফিউল্লাহ","এম এ জি ওসমানী"],1,"জিয়াউর রহমান জেড ফোর্সের অধিনায়ক ছিলেন।"],
+["কে ফোর্সের অধিনায়ক কে ছিলেন?",["জিয়াউর রহমান","এম এ জি ওসমানী","খালেদ মোশাররফ","আবু তাহের"],2,"খালেদ মোশাররফ কে ফোর্সের অধিনায়ক ছিলেন।"],
+["এস ফোর্সের অধিনায়ক কে ছিলেন?",["কে এম শফিউল্লাহ","জিয়াউর রহমান","আবু ওসমান","খালেদ মোশাররফ"],0,"কে এম শফিউল্লাহ এস ফোর্সের অধিনায়ক ছিলেন।"],
+["স্বাধীন বাংলা বেতার কেন্দ্র প্রথম কোথায় প্রতিষ্ঠিত হয়?",["ঢাকা","চট্টগ্রামের কালুরঘাট","কুমিল্লা","যশোর"],1,"চট্টগ্রামের কালুরঘাটে স্বাধীন বাংলা বেতার কেন্দ্রের যাত্রা শুরু হয়।"],
+["চরমপত্রের রচয়িতা ও পাঠক কে ছিলেন?",["আবদুল গাফ্‌ফার চৌধুরী","এম আর আখতার মুকুল","জহির রায়হান","আল মাহমুদ"],1,"এম আর আখতার মুকুল চরমপত্র রচনা ও পাঠ করতেন।"],
+["স্বাধীন বাংলা ফুটবল দল গঠনের অন্যতম উদ্দেশ্য কী ছিল?",["খেলাধুলার প্রতিযোগিতা","মুক্তিযুদ্ধের পক্ষে জনমত ও তহবিল সংগ্রহ","দেশের বাইরে বসবাস","জাতীয় লীগ আয়োজন"],1,"দলটি বিদেশে খেলে বাংলাদেশের পক্ষে জনমত ও তহবিল সংগ্রহে ভূমিকা রাখে।"],
+["শহীদ বুদ্ধিজীবী দিবস কবে?",["২৬ মার্চ","১৪ ডিসেম্বর","১৬ ডিসেম্বর","২১ ফেব্রুয়ারি"],1,"১৪ ডিসেম্বর শহীদ বুদ্ধিজীবী দিবস।"],
+["গণহত্যা দিবস কবে?",["২৫ মার্চ","২৬ মার্চ","৭ মার্চ","১৬ ডিসেম্বর"],0,"২৫ মার্চ বাংলাদেশে গণহত্যা দিবস হিসেবে পালিত হয়।"],
+["আত্মসমর্পণ দলিলে পাকিস্তানের পক্ষে কে স্বাক্ষর করেন?",["জেনারেল অরোরা","এ এ কে নিয়াজী","ইয়াহিয়া খান","টিক্কা খান"],1,"লেফটেন্যান্ট জেনারেল এ এ কে নিয়াজী পাকিস্তানের পক্ষে স্বাক্ষর করেন।"],
+["যৌথ বাহিনীর পক্ষে আত্মসমর্পণ গ্রহণ করেন কে?",["জগজিৎ সিং অরোরা","স্যাম মানেকশ","এম এ জি ওসমানী","জিয়াউর রহমান"],0,"লেফটেন্যান্ট জেনারেল জগজিৎ সিং অরোরা আত্মসমর্পণ গ্রহণ করেন।"],
+["আত্মসমর্পণ অনুষ্ঠান কোথায় অনুষ্ঠিত হয়?",["পল্টন ময়দান","কালুরঘাট","রেসকোর্স ময়দান","মুজিবনগর"],2,"ঢাকার রেসকোর্স ময়দানে আত্মসমর্পণ অনুষ্ঠিত হয়।"],
+["ভারত সরাসরি যুদ্ধে অংশ নেয় কবে?",["২৬ মার্চ","১৭ এপ্রিল","৩ ডিসেম্বর","১৬ ডিসেম্বর"],2,"৩ ডিসেম্বর ১৯৭১ পাকিস্তানের বিমান হামলার পর ভারত সরাসরি যুদ্ধে যোগ দেয়।"],
+["স্বাধীনতার ঘোষণাপত্র কবে জারি করা হয়?",["২৬ মার্চ","১০ এপ্রিল","১৭ এপ্রিল","১৬ ডিসেম্বর"],1,"১০ এপ্রিল ১৯৭১ স্বাধীনতার ঘোষণাপত্র জারি করা হয়।"],
+["স্বাধীনতার ঘোষণাপত্র কার্যকর হয় কোন তারিখ থেকে?",["৭ মার্চ","২৫ মার্চ","২৬ মার্চ","১০ এপ্রিল"],2,"ঘোষণাপত্র ২৬ মার্চ ১৯৭১ থেকে কার্যকর বলে নির্ধারণ করে।"],
+["বাংলাদেশের জাতীয় সংগীতের রচয়িতা কে?",["কাজী নজরুল ইসলাম","রবীন্দ্রনাথ ঠাকুর","জসীমউদ্‌দীন","দ্বিজেন্দ্রলাল রায়"],1,"আমার সোনার বাংলা গানটি রবীন্দ্রনাথ ঠাকুরের রচনা।"],
+["প্রাথমিক বাংলাদেশের জাতীয় পতাকার নকশাকার কে?",["কামরুল হাসান","শিব নারায়ণ দাস","জয়নুল আবেদিন","হামিদুর রহমান"],1,"প্রথম পতাকার নকশা করেন শিব নারায়ণ দাস।"],
+["বর্তমান জাতীয় পতাকার পরিমার্জিত নকশাকার কে?",["শিব নারায়ণ দাস","কামরুল হাসান","জয়নুল আবেদিন","কাইয়ুম চৌধুরী"],1,"বর্তমান পতাকার নকশা পরিমার্জন করেন কামরুল হাসান।"],
+["বীরশ্রেষ্ঠ উপাধি পেয়েছেন কতজন?",["৫ জন","৬ জন","৭ জন","৮ জন"],2,"মুক্তিযুদ্ধে সাতজন বীরশ্রেষ্ঠ উপাধি পেয়েছেন।"],
+["বাংলাদেশের সর্বোচ্চ বীরত্বসূচক খেতাব কোনটি?",["বীর উত্তম","বীর প্রতীক","বীর বিক্রম","বীরশ্রেষ্ঠ"],3,"বীরশ্রেষ্ঠ বাংলাদেশের সর্বোচ্চ বীরত্বসূচক খেতাব।"],
+["বীরত্বসূচক খেতাব মোট কতজন পেয়েছেন?",["৬৭৬ জন","৬৭৭ জন","৬৮০ জন","৬৫০ জন"],0,"মোট ৬৭৬ জনকে বীরত্বসূচক খেতাব দেওয়া হয়।"],
+["মুক্তিযুদ্ধের চূড়ান্ত বিজয় অর্জিত হয় কবে?",["২৬ মার্চ","১৪ ডিসেম্বর","১৬ ডিসেম্বর","১৭ এপ্রিল"],2,"১৬ ডিসেম্বর ১৯৭১ চূড়ান্ত বিজয় অর্জিত হয়।"],
+["মুক্তিযুদ্ধের সময় অস্থায়ী সরকারের সদর দপ্তর কোথায় ছিল?",["ঢাকা","মুজিবনগর","কলকাতা","চট্টগ্রাম"],1,"মুজিবনগর সরকার বাংলাদেশের অস্থায়ী সরকারের কেন্দ্র হিসেবে পরিচিত।"],
+["বৈদ্যনাথতলার নতুন নাম কী রাখা হয়?",["স্বাধীননগর","মুজিবনগর","বিজয়নগর","বাংলানগর"],1,"১৭ এপ্রিল শপথ অনুষ্ঠানে বৈদ্যনাথতলার নাম মুজিবনগর রাখা হয়।"],
+["বীরশ্রেষ্ঠ মতিউর রহমান কোন বাহিনীর সদস্য ছিলেন?",["নৌবাহিনী","বিমান বাহিনী","সেনাবাহিনী","পুলিশ"],1,"মতিউর রহমান পাকিস্তান বিমান বাহিনীর বাঙালি কর্মকর্তা ছিলেন।"],
+["বীরশ্রেষ্ঠ হামিদুর রহমান কোন বাহিনীর সদস্য ছিলেন?",["সেনাবাহিনী","নৌবাহিনী","বিমান বাহিনী","বিডিআর"],0,"তিনি ইস্ট বেঙ্গল রেজিমেন্টের সদস্য ছিলেন।"],
+["বীরশ্রেষ্ঠ নূর মোহাম্মদ শেখ কোন বাহিনীর সদস্য ছিলেন?",["নৌবাহিনী","পুলিশ/ইপিআর","বিমান বাহিনী","আনসার"],1,"তিনি তৎকালীন ইপিআরের সদস্য ছিলেন।"],
+["বীরশ্রেষ্ঠ রুহুল আমিন কোন বাহিনীর সদস্য ছিলেন?",["সেনাবাহিনী","বিমান বাহিনী","নৌবাহিনী","পুলিশ"],2,"তিনি নৌবাহিনীর সদস্য ছিলেন।"],
+["মুক্তিযুদ্ধের সময় বাংলাদেশের পক্ষে গঠিত বাহিনীর নাম কী?",["মুক্তিবাহিনী","ইস্টার্ন কমান্ড","পাকিস্তান বাহিনী","ন্যাশনাল গার্ড"],0,"মুক্তিযোদ্ধাদের নিয়ে মুক্তিবাহিনী গঠিত হয়েছিল।"],
+["অপারেশন জ্যাকপট কীসের সঙ্গে সম্পর্কিত?",["বিমান অভিযান","নৌ-কমান্ডো অভিযান","স্থল অভিযান","কূটনৈতিক অভিযান"],1,"অপারেশন জ্যাকপট ছিল মুক্তিযুদ্ধের গুরুত্বপূর্ণ নৌ-কমান্ডো অভিযান।"],
+["মুক্তিযুদ্ধের সময় স্বাধীন বাংলাদেশের পক্ষে প্রথম বিদেশি কূটনৈতিক মিশন কোথায় প্রতিষ্ঠিত হয়?",["লন্ডন","কলকাতা","দিল্লি","ওয়াশিংটন"],1,"কলকাতায় বাংলাদেশের মিশন প্রতিষ্ঠিত হয়।"],
+["বাংলাদেশকে প্রথম স্বীকৃতি প্রদানকারী দেশ কোনটি?",["ভারত","ভুটান","নেপাল","সোভিয়েত ইউনিয়ন"],1,"ভুটান ৬ ডিসেম্বর ১৯৭১ বাংলাদেশকে প্রথম স্বীকৃতি প্রদান করে।"]
 ];
 
-let examQuestions=[], current=0, score=0, answered=false, examTimer=null, secondsLeft=0, selectedExamType="সব ধরনের চাকরি";
-function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
-function startExam(){
- if(examTimer)clearInterval(examTimer);
- const subject=document.getElementById('subjectSelect').value;
- const count=Number(document.getElementById('questionCount').value);
- const minutes=Number(document.getElementById('timeLimit').value);
- selectedExamType=document.getElementById('examType').value;
- const pool=questionBank.filter(x=>subject==='all'||x.s===subject);
- examQuestions=shuffle(pool).slice(0,Math.min(count,pool.length));
- current=0;score=0;secondsLeft=minutes*60;
- document.getElementById('resultArea').textContent='';renderQuestion();updateTimer();
- examTimer=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0){clearInterval(examTimer);examTimer=null;finishExam(true);}},1000);
-}
-function updateTimer(){const el=document.getElementById('timer');if(!el)return;const m=Math.floor(secondsLeft/60),s=secondsLeft%60;el.textContent='⏱️ বাকি সময়: '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');el.classList.toggle('warning',secondsLeft<=60);}
-function renderQuestion(){
- const area=document.getElementById('examArea');
- if(current>=examQuestions.length){finishExam(false);return;}
- answered=false;
- const item=examQuestions[current];
- area.innerHTML=`<div class="timer-box" id="timer" role="timer"></div><div class="question-meta">${item.s} · প্রশ্ন ${current+1}/${examQuestions.length}</div>
- <div class="progress"><span style="width:${(current/examQuestions.length)*100}%"></span></div>
- <div class="question-card"><h3>${item.q}</h3><div id="options"></div><div id="answerFeedback" aria-live="polite"></div></div>`;
- const options=document.getElementById('options');
- item.o.forEach((choice,i)=>{
-   const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(0x0995+i)+'. '+choice;
-   b.onclick=()=>chooseAnswer(i);options.appendChild(b);
+let answers = {};
+let finished = false;
+
+function renderQuiz(){
+ const quiz=document.getElementById("quiz");
+ quiz.innerHTML="";
+ questions.forEach((q,i)=>{
+  const box=document.createElement("section");
+  box.className="question";
+  let html=<h3>${i+1}. ${q[0]}</h3>;
+  q[1].forEach((op,j)=>{
+   html+=`<label class="option">
+    <input type="radio" name="q${i}" value="${j}"
+    onchange="selectAnswer(${i},${j})">
+    ${String.fromCharCode(2453+j)}. ${op}
+   </label>`;
+  });
+  box.innerHTML=html;
+  quiz.appendChild(box);
  });
+ updateProgress();
 }
-function chooseAnswer(index){
- if(answered)return;answered=true;
- const item=examQuestions[current], buttons=[...document.querySelectorAll('#options button')];
- buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add('correct');if(i===index&&i!==item.a)b.classList.add('wrong');});
- if(index===item.a)score++;
- document.getElementById('answerFeedback').textContent=index===item.a?'সঠিক উত্তর!':'সঠিক উত্তর: '+item.o[item.a];
- const next=document.createElement('button');next.className='next-btn';next.textContent=current===examQuestions.length-1?'ফলাফল দেখুন':'পরের প্রশ্ন';next.onclick=()=>{current++;renderQuestion();};
- document.getElementById('examArea').appendChild(next);
+
+function selectAnswer(i,j){
+ if(finished)return;
+ answers[i]=j;
+ updateProgress();
 }
-function finishExam(timeOver=false){
- if(examTimer){clearInterval(examTimer);examTimer=null;}
- const total=examQuestions.length,percent=total?Math.round(score/total*100):0;
- document.getElementById('examArea').innerHTML='<h3>'+(timeOver?'সময় শেষ! পরীক্ষা স্বয়ংক্রিয়ভাবে জমা হয়েছে।':'পরীক্ষা সম্পন্ন হয়েছে!')+'</h3>';
- const result=document.getElementById('resultArea');result.innerHTML='';
- const box=document.createElement('div');box.className='exam-summary';box.textContent='পরীক্ষা: '+selectedExamType+' · সঠিক উত্তর: '+score+'/'+total+' · ফলাফল: '+percent+'%';result.appendChild(box);
- const again=document.createElement('button');again.className='next-btn';again.textContent='আবার পরীক্ষা দাও';again.onclick=startExam;result.appendChild(again);
+
+function updateProgress(){
+ const n=Object.keys(answers).length;
+ document.getElementById("progressText").innerText=
+ উত্তর দেওয়া হয়েছে: ${n}/৫০;
+ document.getElementById("bar").style.width=
+ (n/questions.length*100)+"%";
 }
+
+function submitQuiz(){
+ if(finished)return;
+ const unanswered=questions.length-Object.keys(answers).length;
+ if(unanswered>0 &&
+ !confirm(${unanswered}টি প্রশ্নের উত্তর দেওয়া হয়নি। জমা দিতে চাও?)){
+  return;
+ }
+ finished=true;
+ let correct=0,wrong=0,review="";
+ questions.forEach((q,i)=>{
+  const a=answers[i];
+  const ok=a===q[2];
+  if(ok)correct++;else if(a!==undefined)wrong++;
+  review+=`<div class="explanation">
+   <b>${i+1}. ${q[0]}</b><br>
+   তোমার উত্তর: ${a===undefined?"উত্তর দেওয়া হয়নি":q[1][a]}<br>
+   সঠিক উত্তর: <span class="correct">${q[1][q[2]]}</span><br>
+   ${ok?'<span class="correct">সঠিক উত্তর</span>':
+   '<span class="wrong">ভুল উত্তর</span>'}
+   <p>${q[3]}</p>
+  </div>`;
+ });
+ document.getElementById("score").innerText=
+ ${correct} / ${questions.length};
+ document.getElementById("details").innerHTML=
+ `সঠিক উত্তর: ${correct} | ভুল উত্তর: ${wrong} |
+ উত্তর দেওয়া হয়নি: ${questions.length-correct-wrong}
+ <br>প্রাপ্ত নম্বর: ${correct}`;
+ document.getElementById("review").innerHTML=review;
+ document.getElementById("result").style.display="block";
+ document.getElementById("submitBtn").disabled=true;
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function resetQuiz(){
+ if(!confirm("আবার নতুন করে পরীক্ষা শুরু করতে চাও?"))return;
+ answers={};
+ finished=false;
+ document.getElementById("result").style.display="none";
+ document.getElementById("submitBtn").disabled=false;
+ renderQuiz();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+renderQuiz();
 </script>
 </body>
 </html>
