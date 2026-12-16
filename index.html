@@ -102,7 +102,7 @@ footer{background:var(--ink);color:#dce8f3;text-align:center;padding:27px 5%;fon
         <select id="examMinutes">
           <option value="0">সময় ছাড়া অনুশীলন</option><option value="10">১০ মিনিট</option><option value="20" selected>২০ মিনিট</option><option value="30">৩০ মিনিট</option>
         </select>
-        <button class="start-btn" onclick="startExam()">পরীক্ষা শুরু</button>
+        <button class="start-btn" id="startExamBtn" type="button">পরীক্ষা শুরু</button>
       </div>
       <div id="timerArea" aria-live="polite" style="font-weight:700;color:#1769aa;margin:8px 0"></div>
       <div id="examArea" aria-live="polite">
@@ -123,7 +123,7 @@ function searchCards(){
  cards.forEach(c=>{const match=!q||c.innerText.toLowerCase().includes(q);c.style.display=match?'':'none';if(match)shown++;});
  document.getElementById('emptyMessage').style.display=shown?'none':'block';
 }
-document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchCards()});
+
 
 const questionBank = [
 { s:'বাংলা', q:'বাংলা ভাষার আদি নিদর্শন কোনটি?', o:['চর্যাপদ','শ্রীকৃষ্ণকীর্তন','মঙ্গলকাব্য','গীতাঞ্জলি'], a:0 },
@@ -164,6 +164,10 @@ function startExam(){
  const subject=document.getElementById('subjectSelect').value;
  const count=Number(document.getElementById('questionCount').value);
  const pool=questionBank.filter(x=>subject==='all'||x.s===subject);
+ if(!pool.length){
+   document.getElementById('examArea').innerHTML='<p>এই বিষয়ে এখনো প্রশ্ন যোগ করা হয়নি। অন্য বিষয় নির্বাচন করো।</p>';
+   return;
+ }
  examQuestions=shuffle(pool).slice(0,Math.min(count,pool.length));
  current=0;score=0;
  if(timerHandle) clearInterval(timerHandle);
@@ -212,6 +216,35 @@ function finishExam(timeUp=false){
  document.getElementById('resultArea').textContent=তোমার ফলাফল: ${score}/${examQuestions.length} · ${percent}%;
  document.getElementById('timerArea').textContent=timeUp?'সময় শেষ':'পরীক্ষা শেষ';
 }
+// Reliable event binding for the quiz and search controls.
+document.addEventListener('DOMContentLoaded', () => {
+  const startButton = document.getElementById('startExamBtn');
+  if (startButton) {
+    startButton.addEventListener('click', () => {
+      const area = document.getElementById('examArea');
+      try {
+        startExam();
+      } catch (error) {
+        console.error('Quiz start error:', error);
+        if (area) {
+          area.innerHTML = '<p role="alert">দুঃখিত, পরীক্ষা চালু করতে সমস্যা হয়েছে। পেজটি Refresh করে আবার চেষ্টা করো।</p>';
+        }
+      }
+    });
+  }
+
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput) {
+    searchInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') searchCards();
+    });
+  }
+});
+
+// Also expose functions explicitly for compatibility with browser environments.
+window.startExam = startExam;
+window.searchCards = searchCards;
+
 </script>
 </body>
 </html>
