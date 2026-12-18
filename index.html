@@ -30,7 +30,7 @@ body{
   position:sticky;
   top:0;
   z-index:5;
-  box-shadow:0 2px 6px #ddd;
+  box-shadow:0 2px 6px rgba(0,0,0,0.08);
 }
 .info div{font-weight:bold}
 .timer{color:#d60000;font-size:20px}
@@ -44,19 +44,20 @@ body{
   padding:17px;
   border-radius:10px;
   margin-bottom:15px;
-  box-shadow:0 2px 5px #ddd;
+  box-shadow:0 2px 5px rgba(0,0,0,0.06);
 }
-.question h4{margin-top:0}
+.question h4{margin-top:0;line-height:1.5}
 .option{
   display:block;
-  padding:10px;
+  padding:10px 12px;
   margin:7px 0;
   background:#f5f7fa;
   border-radius:6px;
   cursor:pointer;
+  transition:background 0.15s ease;
 }
 .option:hover{background:#e0f2e9}
-.option input{margin-right:8px}
+.option input{margin-right:8px;cursor:pointer}
 button{
   border:none;
   padding:13px 25px;
@@ -66,20 +67,36 @@ button{
   font-size:17px;
   cursor:pointer;
 }
-button:disabled{background:gray}
+button:hover:not(:disabled){background:#066341}
+button:disabled{background:gray;cursor:not-allowed}
 .submit{text-align:center;margin:25px}
 #result{
   display:none;
   background:white;
-  padding:20px;
+  padding:22px;
   border-radius:10px;
   margin-top:20px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
 }
-.correct{color:green}
-.wrong{color:red}
-.review{
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
+  margin:16px 0;
+}
+.stat-box{
+  background:#f5f7fa;
   padding:12px;
-  border-bottom:1px solid #ddd;
+  border-radius:8px;
+  text-align:center;
+}
+.correct{color:#0b7a28;font-weight:bold}
+.wrong{color:#c91818;font-weight:bold}
+.unanswered{color:#666;font-weight:bold}
+.review{
+  padding:12px 4px;
+  border-bottom:1px solid #e5e7eb;
+  line-height:1.6;
 }
 </style>
 </head>
@@ -103,7 +120,7 @@ button:disabled{background:gray}
 <div id="quiz"></div>
 
 <div class="submit">
-<button id="submitBtn" onclick="submitExam()">
+<button id="submitBtn" type="button" onclick="submitExam()">
 পরীক্ষা জমা দিন
 </button>
 </div>
@@ -113,217 +130,163 @@ button:disabled{background:gray}
 </div>
 
 <script>
-
 const questions = [
-
-["ধাতু কাকে বলে?",
-["ক্রিয়ার মূল অংশকে","শব্দের শেষ অংশকে","বাক্যের অংশকে","বিভক্তিকে"],0],
-
-["বাংলা ধাতু প্রধানত কত প্রকার?",
-["দুই","তিন","চার","পাঁচ"],1],
-
-["নিচের কোনটি মৌলিক ধাতু?",
-["করানো","দেখানো","কর্","হাসানো"],2],
-
-["‘খায়’ ক্রিয়ার ধাতু কোনটি?",
-["খায়","খা","খাওয়া","খেয়ে"],1],
-
-["‘করানো’ কোন ধরনের ধাতু?",
-["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
-
-["‘হাতলানো’ কোন ধরনের ধাতু?",
-["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],2],
-
-["‘হাসানো’ কোন ধরনের ধাতু?",
-["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
-
-["নিচের কোনটি মৌলিক ধাতু?",
-["যা","করানো","দেখানো","খাওয়ানো"],0],
-
-["‘দেখানো’ কোন ধরনের ধাতু?",
-["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
-
-["ধাতুর অপর নাম কী?",
-["বিভক্তি","ক্রিয়ামূল","উপসর্গ","অনুসর্গ"],1],
-
-["‘লিখি’ ক্রিয়ার ধাতু কোনটি?",
-["লিখি","লিখ্","লেখা","লিখন"],1],
-
-["‘পড়ে’ ক্রিয়ার ধাতু কোনটি?",
-["পড়ে","পড়","পড়া","পড়ি"],1],
-
-["‘চল্’ কোন ধরনের ধাতু?",
-["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],0],
-
-["‘নাচানো’ কোন ধরনের ধাতু?",
-["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
-
-["‘ঘুমানো’ ক্রিয়ার মূল ধাতু কোনটি?",
-["ঘুম","ঘুমানো","ঘুমায়","ঘুমিয়ে"],0],
-
-["ধাতুর সঙ্গে কী যুক্ত হয়ে ক্রিয়াপদ গঠিত হয়?",
-["উপসর্গ","সমাস","ক্রিয়া বিভক্তি","অনুসর্গ"],2],
-
-["‘করছি’ ক্রিয়ার ধাতু কোনটি?",
-["করছি","কর্","ছি","করি"],1],
-
-["‘খাওয়ানো’ কোন ধরনের ধাতু?",
-["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
-
-["নামধাতু কাকে বলে?",
-["বিশেষ্য বা বিশেষণ থেকে গঠিত ধাতু",
-"মৌলিক ধাতু","প্রযোজক ধাতু","বিদেশি ধাতু"],0],
-
-["‘বক্’ কোন ধরনের ধাতু?",
-["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],0],
-
-["‘দেখ্’ কোন ধরনের ধাতু?",
-["প্রযোজক","মৌলিক","নামধাতু","যৌগিক"],1],
-
-["‘পড়ানো’ কোন ধরনের ধাতু?",
-["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
-
-["‘জুতানো’ কোন ধরনের ধাতু?",
-["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],2],
-
-["প্রযোজক ধাতু কী বোঝায়?",
-["অন্যকে দিয়ে কাজ করানো",
-"নিজে কাজ করা","কাজের নাম","কাজের স্থান"],0],
-
-["‘যা’ কোন ধরনের ধাতু?",
-["প্রযোজক","মৌলিক","নামধাতু","যৌগিক"],1],
-
-["‘শুন্’ কোন ক্রিয়ার ধাতু?",
-["বলা","শোনা","দেখা","লেখা"],1],
-
-["‘লিখিত’ শব্দের মূল ধাতু কোনটি?",
-["লিখ্","লিখিত","লেখক","লিখন"],0],
-
-["‘খেলানো’ কোন ধরনের ধাতু?",
-["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
-
-["ধাতুর সঙ্গে প্রত্যয় যুক্ত হয়ে কী গঠিত হয়?",
-["শুধু উপসর্গ","ধাতুজ শব্দ","বিভক্তি","সমাস"],1],
-
-["নিচের কোনটি প্রযোজক ধাতুর উদাহরণ?",
-["কর্","যা","খাওয়ানো","লিখ্"],2]
-
+  ["ধাতু কাকে বলে?", ["ক্রিয়ার মূল অংশকে","শব্দের শেষ অংশকে","বাক্যের অংশকে","বিভক্তিকে"], 0],
+  ["বাংলা ধাতু প্রধানত কত প্রকার?", ["দুই","তিন","চার","পাঁচ"], 1],
+  ["নিচের কোনটি মৌলিক ধাতু?", ["করানো","দেখানো","কর্","হাসানো"], 2],
+  ["‘খায়’ ক্রিয়ার ধাতু কোনটি?", ["খায়","খা","খাওয়া","খেয়ে"], 1],
+  ["‘করানো’ কোন ধরনের ধাতু?", ["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"], 1],
+  ["‘হাতলানো’ কোন ধরনের ধাতু?", ["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"], 2],
+  ["‘হাসানো’ কোন ধরনের ধাতু?", ["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"], 1],
+  ["নিচের কোনটি মৌলিক ধাতু?", ["যা","করানো","দেখানো","খাওয়ানো"], 0],
+  ["‘দেখানো’ কোন ধরনের ধাতু?", ["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"], 1],
+  ["ধাতুর অপর নাম কী?", ["বিভক্তি","ক্রিয়ামূল","উপসর্গ","অনুসর্গ"], 1],
+  ["‘লিখি’ ক্রিয়ার ধাতু কোনটি?", ["লিখি","লিখ্","লেখা","লিখন"], 1],
+  ["‘পড়ে’ ক্রিয়ার ধাতু কোনটি?", ["পড়ে","পড়","পড়া","পড়ি"], 1],
+  ["‘চল্’ কোন ধরনের ধাতু?", ["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"], 0],
+  ["‘নাচানো’ কোন ধরনের ধাতু?", ["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"], 1],
+  ["‘ঘুমানো’ ক্রিয়ার মূল ধাতু কোনটি?", ["ঘুম","ঘুমানো","ঘুমায়","ঘুমিয়ে"], 0],
+  ["ধাতুর সঙ্গে কী যুক্ত হয়ে ক্রিয়াপদ গঠিত হয়?", ["উপসর্গ","সমাস","ক্রিয়া বিভক্তি","অনুসর্গ"], 2],
+  ["‘করছি’ ক্রিয়ার ধাতু কোনটি?", ["করছি","কর্","ছি","করি"], 1],
+  ["‘খাওয়ানো’ কোন ধরনের ধাতু?", ["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"], 1],
+  ["নামধাতু কাকে বলে?", ["বিশেষ্য বা বিশেষণ থেকে গঠিত ধাতু","মৌলিক ধাতু","প্রযোজক ধাতু","বিদেশি ধাতু"], 0],
+  ["‘বক্’ কোন ধরনের ধাতু?", ["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"], 0],
+  ["‘দেখ্’ কোন ধরনের ধাতু?", ["প্রযোজক","মৌলিক","নামধাতু","যৌগিক"], 1],
+  ["‘পড়ানো’ কোন ধরনের ধাতু?", ["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"], 1],
+  ["‘জুতানো’ কোন ধরনের ধাতু?", ["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"], 2],
+  ["প্রযোজক ধাতু কী বোঝায়?", ["অন্যকে দিয়ে কাজ করানো","নিজে কাজ করা","কাজের নাম","কাজের স্থান"], 0],
+  ["‘যা’ কোন ধরনের ধাতু?", ["প্রযোজক","মৌলিক","নামধাতু","যৌগিক"], 1],
+  ["‘শুন্’ কোন ক্রিয়ার ধাতু?", ["বলা","শোনা","দেখা","লেখা"], 1],
+  ["‘লিখিত’ শব্দের মূল ধাতু কোনটি?", ["লিখ্","লিখিত","লেখক","লিখন"], 0],
+  ["‘খেলানো’ কোন ধরনের ধাতু?", ["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"], 1],
+  ["ধাতুর সঙ্গে প্রত্যয় যুক্ত হয়ে কী গঠিত হয়?", ["শুধু উপসর্গ","ধাতুজ শব্দ","বিভক্তি","সমাস"], 1],
+  ["নিচের কোনটি প্রযোজক ধাতুর উদাহরণ?", ["কর্","যা","খাওয়ানো","লিখ্"], 2]
 ];
 
+const banglaLabels = ["ক", "খ", "গ", "ঘ"];
 const quiz = document.getElementById("quiz");
 
-questions.forEach((q,i)=>{
- let html = `<div class="question">
- <h4>${i+1}. ${q[0]}</h4>`;
+questions.forEach((q, i) => {
+  let optionsHtml = q[1].map((op, j) => `
+    <label class="option">
+      <input type="radio" name="q${i}" value="${j}">
+      ${banglaLabels[j]}. ${op}
+    </label>
+  `).join("");
 
- q[1].forEach((op,j)=>{
- html += `
- <label class="option">
- <input type="radio" name="q${i}" value="${j}">
- ${["ক","খ","গ","ঘ"][j]}. ${op}
- </label>`;
- });
-
- html += </div>;
- quiz.innerHTML += html;
+  quiz.innerHTML += `
+    <div class="question">
+      <h4>${i + 1}. ${q[0]}</h4>
+      ${optionsHtml}
+    </div>
+  `;
 });
 
-// Timer
+// Timer (10 minutes)
 let time = 600;
 let finished = false;
+const timerEl = document.getElementById("timer");
 
-const clock = setInterval(()=>{
- if(finished) return;
-
- let min = Math.floor(time/60);
- let sec = time%60;
-
- document.getElementById("timer").innerText =
- String(min).padStart(2,"0")+":"+
- String(sec).padStart(2,"0");
-
- if(time <= 0){
- clearInterval(clock);
- submitExam();
- return;
- }
-
- time--;
-},1000);
-
-// Submit exam
-function submitExam(){
-
- if(finished) return;
-
- finished = true;
- clearInterval(clock);
-
- let correct=0;
- let wrong=0;
- let unanswered=0;
-
- let review="";
-
- questions.forEach((q,i)=>{
-
- let selected=document.querySelector(
- input[name="q${i}"]:checked
- );
-
- let ans=selected ? Number(selected.value) : -1;
-
- if(ans===q[2]){
- correct++;
- }else if(ans===-1){
- unanswered++;
- }else{
- wrong++;
- }
-
- review += `<div class="review">
- <b>${i+1}. ${q[0]}</b><br>
- তোমার উত্তর:
- <span class="${ans===q[2]?'correct':'wrong'}">
- ${ans===-1?'উত্তর দাওনি':
- ["ক","খ","গ","ঘ"][ans]+'. '+q[1][ans]}
- </span><br>
- সঠিক উত্তর:
- <span class="correct">
- ${["ক","খ","গ","ঘ"][q[2]]}. ${q[1][q[2]]}
- </span>
- </div>`;
-
- });
-
- let score = correct - (wrong*0.5);
-
- document.querySelectorAll("input").forEach(el=>{
- el.disabled=true;
- });
-
- document.getElementById("submitBtn").disabled=true;
-
- const result=document.getElementById("result");
- result.style.display="block";
-
- result.innerHTML=`
- <h2>পরীক্ষার ফলাফল</h2>
- <h1 style="color:#087b51">${score.toFixed(2)} / 30</h1>
- <p>সঠিক উত্তর: ${correct}</p>
- <p>ভুল উত্তর: ${wrong}</p>
- <p>উত্তর দাওনি: ${unanswered}</p>
- <p>ঋণাত্মক নম্বর: ${(wrong*0.5).toFixed(2)}</p>
- <hr>
- <h3>উত্তর পর্যালোচনা</h3>
- ${review}
- <br>
- <button onclick="location.reload()">আবার পরীক্ষা দাও</button>
- `;
-
- result.scrollIntoView({behavior:"smooth"});
+function updateTimerDisplay() {
+  const min = Math.floor(time / 60);
+  const sec = time % 60;
+  timerEl.innerText = `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
 }
 
+updateTimerDisplay();
+
+const clock = setInterval(() => {
+  if (finished) return;
+
+  if (time <= 0) {
+    clearInterval(clock);
+    submitExam(true);
+    return;
+  }
+
+  time--;
+  updateTimerDisplay();
+}, 1000);
+
+function submitExam(autoSubmit = false) {
+  if (finished) return;
+
+  const answeredCount = document.querySelectorAll('input[type="radio"]:checked').length;
+  const remaining = questions.length - answeredCount;
+
+  if (!autoSubmit && remaining > 0) {
+    const ok = confirm(`আপনি এখনো ${remaining}টি প্রশ্নের উত্তর দেননি। তবুও কি পরীক্ষা জমা দিতে চান?`);
+    if (!ok) return;
+  }
+
+  finished = true;
+  clearInterval(clock);
+
+  let correct = 0;
+  let wrong = 0;
+  let unanswered = 0;
+  let review = "";
+
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const ans = selected ? Number(selected.value) : -1;
+    const rightIdx = q[2];
+
+    let userAnswerText;
+    let userClass;
+
+    if (ans === -1) {
+      unanswered++;
+      userAnswerText = "উত্তর দাওনি";
+      userClass = "unanswered";
+    } else if (ans === rightIdx) {
+      correct++;
+      userAnswerText = `${banglaLabels[ans]}. ${q[1][ans]}`;
+      userClass = "correct";
+    } else {
+      wrong++;
+      userAnswerText = `${banglaLabels[ans]}. ${q[1][ans]}`;
+      userClass = "wrong";
+    }
+
+    review += `
+      <div class="review">
+        <b>${i + 1}. ${q[0]}</b><br>
+        তোমার উত্তর: <span class="${userClass}">${userAnswerText}</span><br>
+        সঠিক উত্তর: <span class="correct">${banglaLabels[rightIdx]}. ${q[1][rightIdx]}</span>
+      </div>
+    `;
+  });
+
+  const negativeMarks = wrong * 0.5;
+  const score = correct - negativeMarks;
+
+  document.querySelectorAll("input").forEach(el => {
+    el.disabled = true;
+  });
+  document.getElementById("submitBtn").disabled = true;
+
+  const result = document.getElementById("result");
+  result.style.display = "block";
+  result.innerHTML = `
+    <h2>পরীক্ষার ফলাফল</h2>
+    <h1 style="color:#087b51">${score.toFixed(2)} / ${questions.length}</h1>
+    <div class="stats-grid">
+      <div class="stat-box">সঠিক উত্তর: <span class="correct">${correct}</span></div>
+      <div class="stat-box">ভুল উত্তর: <span class="wrong">${wrong}</span></div>
+      <div class="stat-box">উত্তর দাওনি: <span class="unanswered">${unanswered}</span></div>
+      <div class="stat-box">ঋণাত্মক নম্বর: <span class="wrong">-${negativeMarks.toFixed(2)}</span></div>
+    </div>
+    <hr>
+    <h3>উত্তর পর্যালোচনা</h3>
+    ${review}
+    <div class="submit">
+      <button type="button" onclick="location.reload()">আবার পরীক্ষা দাও</button>
+    </div>
+  `;
+
+  result.scrollIntoView({ behavior: "smooth" });
+}
 </script>
 </body>
 </html>
