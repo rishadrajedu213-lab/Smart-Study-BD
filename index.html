@@ -3,337 +3,327 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>বাংলা উপসর্গ | Rishad Raj</title>
+<title>Smart Study BD - বাংলা ধাতু পরীক্ষা</title>
+
 <style>
-    *{box-sizing:border-box}
-    body{
-        margin:0;
-        padding:15px;
-        font-family:Arial,"Noto Sans Bengali",sans-serif;
-        background:#f1f5f9;
-        color:#1e293b;
-    }
-    .container{
-        max-width:850px;
-        margin:20px auto;
-        background:white;
-        padding:22px;
-        border-radius:14px;
-        box-shadow:0 4px 18px #00000012;
-    }
-    h1{text-align:center;color:#0f766e;margin-bottom:8px}
-    .subtitle{text-align:center;color:#64748b;margin-bottom:20px}
-    .info{
-        display:grid;
-        grid-template-columns:repeat(3,1fr);
-        gap:10px;
-        margin-bottom:20px;
-    }
-    .info div{
-        background:#ecfeff;
-        padding:12px;
-        border-radius:9px;
-        text-align:center;
-        font-weight:bold;
-    }
-    #timer{color:#dc2626}
-    .question{
-        padding:16px;
-        margin:14px 0;
-        border:1px solid #e2e8f0;
-        border-radius:10px;
-    }
-    .question p{font-weight:bold;margin:0 0 12px}
-    .option{
-        display:block;
-        padding:9px 12px;
-        margin:7px 0;
-        background:#f8fafc;
-        border:1px solid #e2e8f0;
-        border-radius:7px;
-        cursor:pointer;
-    }
-    .option:hover{background:#ecfeff}
-    .option input{margin-right:8px}
-    button{
-        width:100%;
-        padding:14px;
-        border:0;
-        border-radius:9px;
-        background:#0f766e;
-        color:white;
-        font-size:17px;
-        font-weight:bold;
-        cursor:pointer;
-        margin-top:15px;
-    }
-    button:hover{background:#115e59}
-    #result{
-        display:none;
-        margin-top:22px;
-        padding:18px;
-        background:#f0fdf4;
-        border:1px solid #86efac;
-        border-radius:10px;
-    }
-    .correct{color:#15803d;font-weight:bold}
-    .wrong{color:#dc2626;font-weight:bold}
-    .explanation{
-        background:white;
-        padding:12px;
-        margin:10px 0;
-        border-radius:8px;
-        border-left:4px solid #0f766e;
-    }
-    @media(max-width:550px){
-        .info{grid-template-columns:1fr}
-        .container{padding:14px}
-    }
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:#f0f4f8;
+  color:#222;
+}
+.header{
+  background:#075e43;
+  color:white;
+  text-align:center;
+  padding:20px 10px;
+}
+.header h2{margin:5px}
+.info{
+  display:flex;
+  justify-content:space-around;
+  flex-wrap:wrap;
+  gap:10px;
+  background:white;
+  padding:15px;
+  position:sticky;
+  top:0;
+  z-index:5;
+  box-shadow:0 2px 6px #ddd;
+}
+.info div{font-weight:bold}
+.timer{color:#d60000;font-size:20px}
+.container{
+  max-width:850px;
+  margin:20px auto;
+  padding:15px;
+}
+.question{
+  background:white;
+  padding:17px;
+  border-radius:10px;
+  margin-bottom:15px;
+  box-shadow:0 2px 5px #ddd;
+}
+.question h4{margin-top:0}
+.option{
+  display:block;
+  padding:10px;
+  margin:7px 0;
+  background:#f5f7fa;
+  border-radius:6px;
+  cursor:pointer;
+}
+.option:hover{background:#e0f2e9}
+.option input{margin-right:8px}
+button{
+  border:none;
+  padding:13px 25px;
+  background:#087b51;
+  color:white;
+  border-radius:7px;
+  font-size:17px;
+  cursor:pointer;
+}
+button:disabled{background:gray}
+.submit{text-align:center;margin:25px}
+#result{
+  display:none;
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  margin-top:20px;
+}
+.correct{color:green}
+.wrong{color:red}
+.review{
+  padding:12px;
+  border-bottom:1px solid #ddd;
+}
 </style>
 </head>
+
 <body>
 
+<div class="header">
+<h2>SMART STUDY BD</h2>
+<h3>বাংলা ব্যাকরণ: ধাতু</h3>
+<p>BCS ও সরকারি চাকরি পরীক্ষার মডেল টেস্ট</p>
+</div>
+
+<div class="info">
+<div>প্রশ্ন: ৩০টি</div>
+<div>পূর্ণমান: ৩০</div>
+<div>সময়: <span class="timer" id="timer">10:00</span></div>
+</div>
+
 <div class="container">
-    <h1>বাংলা ব্যাকরণ: উপসর্গ</h1>
-    <div class="subtitle">২০ নম্বরের মডেল টেস্ট</div>
 
-    <div class="info">
-        <div>পূর্ণমান: ২০</div>
-        <div>সময়: <span id="timer">০৮:০০</span></div>
-        <div>নেগেটিভ মার্ক: ০.৫০</div>
-    </div>
+<div id="quiz"></div>
 
-    <div id="quiz"></div>
+<div class="submit">
+<button id="submitBtn" onclick="submitExam()">
+পরীক্ষা জমা দিন
+</button>
+</div>
 
-    <button id="submitBtn" onclick="submitExam()">পরীক্ষা জমা দিন</button>
+<div id="result"></div>
 
-    <div id="result"></div>
 </div>
 
 <script>
+
 const questions = [
-{
-q:"১. উপসর্গ কাকে বলে?",
-o:["শব্দের শেষে যুক্ত বর্ণ বা বর্ণসমষ্টি","শব্দ বা ধাতুর আগে বসে নতুন অর্থ তৈরি করে এমন বর্ণ বা বর্ণসমষ্টি","দুটি শব্দের মিলন","শব্দের মাঝখানে বসা বর্ণ"],
-a:1,
-e:"শব্দ বা ধাতুর আগে যুক্ত হয়ে অর্থের পরিবর্তন বা নতুন অর্থ সৃষ্টি করে যে বর্ণ বা বর্ণসমষ্টি, তাকে উপসর্গ বলে।"
-},
-{
-q:"২. উপসর্গের নিজস্ব অর্থবাচকতা কেমন?",
-o:["সব সময় পূর্ণ অর্থ থাকে","কোনো অর্থ নেই","নিজস্ব অর্থ নেই, তবে অর্থদ্যোতকতা আছে","শুধু বাক্যে অর্থ প্রকাশ করে"],
-a:2,
-e:"উপসর্গের নিজস্ব স্বাধীন অর্থ নেই; তবে শব্দের সঙ্গে যুক্ত হয়ে বিশেষ অর্থ প্রকাশ করে।"
-},
-{
-q:"৩. বাংলা ভাষায় উপসর্গ প্রধানত কয় প্রকার?",
-o:["দুই প্রকার","তিন প্রকার","চার প্রকার","পাঁচ প্রকার"],
-a:1,
-e:"বাংলা ব্যাকরণে উপসর্গ সাধারণত তিন প্রকার—বাংলা, সংস্কৃত ও বিদেশি উপসর্গ।"
-},
-{
-q:"৪. নিচের কোনটি বাংলা উপসর্গ?",
-o:["প্র","পরি","অ","সম"],
-a:2,
-e:"‘অ’ বাংলা উপসর্গের একটি উদাহরণ। ‘প্র’, ‘পরি’ ও ‘সম’ সংস্কৃত উপসর্গ।"
-},
-{
-q:"৫. ‘অচেনা’ শব্দে উপসর্গ কোনটি?",
-o:["চেনা","অ","না","অচ"],
-a:1,
-e:"‘চেনা’ শব্দের আগে ‘অ’ যুক্ত হয়ে ‘অচেনা’ হয়েছে।"
-},
-{
-q:"৬. ‘অকাজ’ শব্দে কোন উপসর্গ ব্যবহৃত হয়েছে?",
-o:["আ","অ","অন","উপ"],
-a:1,
-e:"‘কাজ’ শব্দের আগে ‘অ’ যুক্ত হয়ে ‘অকাজ’ শব্দটি গঠিত হয়েছে।"
-},
-{
-q:"৭. ‘আড়চোখে’ শব্দের উপসর্গ কোনটি?",
-o:["আ","আড়","চোখ","ড়"],
-a:1,
-e:"‘আড়’ বাংলা উপসর্গ। ‘আড়চোখে’ শব্দে এটি ব্যবহৃত হয়েছে।"
-},
-{
-q:"৮. ‘পাতিহাঁস’ শব্দে কোন উপসর্গ রয়েছে?",
-o:["পাতি","হাঁস","পা","তি"],
-a:0,
-e:"‘পাতি’ বাংলা উপসর্গ; এটি ‘হাঁস’ শব্দের আগে যুক্ত হয়েছে।"
-},
-{
-q:"৯. ‘ভরদুপুর’ শব্দে উপসর্গ কোনটি?",
-o:["দুপুর","ভর","ভরদু","র"],
-a:1,
-e:"‘ভর’ বাংলা উপসর্গ। ‘দুপুর’ শব্দের আগে বসে ‘ভরদুপুর’ হয়েছে।"
-},
-{
-q:"১০. ‘আনমনা’ শব্দে কোন উপসর্গ ব্যবহৃত হয়েছে?",
-o:["আন","মনা","আ","ন"],
-a:0,
-e:"‘আন’ বাংলা উপসর্গ; ‘মন’ শব্দের সঙ্গে যুক্ত হয়ে ‘আনমনা’ হয়েছে।"
-},
-{
-q:"১১. নিচের কোনটি সংস্কৃত উপসর্গ?",
-o:["পাতি","আড়","প্র","ভর"],
-a:2,
-e:"‘প্র’ সংস্কৃত উপসর্গ।"
-},
-{
-q:"১২. ‘উপকার’ শব্দে উপসর্গ কোনটি?",
-o:["কার","উপ","উ","পর"],
-a:1,
-e:"‘উপ’ সংস্কৃত উপসর্গ। ‘কার’ অংশের আগে যুক্ত হয়ে ‘উপকার’ শব্দ গঠন করেছে।"
-},
-{
-q:"১৩. ‘পরাজয়’ শব্দে কোন উপসর্গ রয়েছে?",
-o:["পরা","জয়","পর","অ"],
-a:0,
-e:"‘পরা’ সংস্কৃত উপসর্গ; ‘জয়’ শব্দের আগে যুক্ত হয়েছে।"
-},
-{
-q:"১৪. ‘নির্দোষ’ শব্দে উপসর্গ কোনটি?",
-o:["দোষ","নির্","নির্দো","ষ"],
-a:1,
-e:"‘নির্’ সংস্কৃত উপসর্গ। এটি ‘দোষ’ শব্দের আগে যুক্ত হয়েছে।"
-},
-{
-q:"১৫. ‘সুবিচার’ শব্দে উপসর্গ কোনটি?",
-o:["বিচার","সু","বি","চার"],
-a:1,
-e:"‘সু’ সংস্কৃত উপসর্গ; এর অর্থ ভালো বা উত্তম।"
-},
-{
-q:"১৬. ‘প্রতিদিন’ শব্দে কোন উপসর্গ ব্যবহৃত হয়েছে?",
-o:["প্রতি","দিন","প্র","তি"],
-a:0,
-e:"‘প্রতি’ সংস্কৃত উপসর্গ। ‘দিন’ শব্দের আগে যুক্ত হয়ে ‘প্রতিদিন’ হয়েছে।"
-},
-{
-q:"১৭. ‘অনাবৃষ্টি’ শব্দে উপসর্গ কোনটি?",
-o:["অনা","বৃষ্টি","অন","আ"],
-a:0,
-e:"‘অনা’ বাংলা উপসর্গ হিসেবে ‘অনাবৃষ্টি’ শব্দে ব্যবহৃত হয়েছে।"
-},
-{
-q:"১৮. ‘বেখাপ্পা’ শব্দে কোন উপসর্গ রয়েছে?",
-o:["খাপ্পা","বে","বেখা","এ"],
-a:1,
-e:"‘বে’ বিদেশি (ফারসি) উপসর্গ। ‘খাপ্পা’ শব্দের আগে যুক্ত হয়েছে।"
-},
-{
-q:"১৯. নিচের কোনটি বিদেশি উপসর্গ?",
-o:["প্রতি","পরি","বে","অতি"],
-a:2,
-e:"‘বে’ ফারসি উৎসের বিদেশি উপসর্গ।"
-},
-{
-q:"২০. ‘অতিবৃষ্টি’ শব্দে উপসর্গ কোনটি?",
-o:["অতি","বৃষ্টি","অতিবৃ","তি"],
-a:0,
-e:"‘অতি’ সংস্কৃত উপসর্গ। এটি ‘বৃষ্টি’ শব্দের আগে যুক্ত হয়েছে।"
-}
+
+["ধাতু কাকে বলে?",
+["ক্রিয়ার মূল অংশকে","শব্দের শেষ অংশকে","বাক্যের অংশকে","বিভক্তিকে"],0],
+
+["বাংলা ধাতু প্রধানত কত প্রকার?",
+["দুই","তিন","চার","পাঁচ"],1],
+
+["নিচের কোনটি মৌলিক ধাতু?",
+["করানো","দেখানো","কর্","হাসানো"],2],
+
+["‘খায়’ ক্রিয়ার ধাতু কোনটি?",
+["খায়","খা","খাওয়া","খেয়ে"],1],
+
+["‘করানো’ কোন ধরনের ধাতু?",
+["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
+
+["‘হাতলানো’ কোন ধরনের ধাতু?",
+["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],2],
+
+["‘হাসানো’ কোন ধরনের ধাতু?",
+["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
+
+["নিচের কোনটি মৌলিক ধাতু?",
+["যা","করানো","দেখানো","খাওয়ানো"],0],
+
+["‘দেখানো’ কোন ধরনের ধাতু?",
+["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
+
+["ধাতুর অপর নাম কী?",
+["বিভক্তি","ক্রিয়ামূল","উপসর্গ","অনুসর্গ"],1],
+
+["‘লিখি’ ক্রিয়ার ধাতু কোনটি?",
+["লিখি","লিখ্","লেখা","লিখন"],1],
+
+["‘পড়ে’ ক্রিয়ার ধাতু কোনটি?",
+["পড়ে","পড়","পড়া","পড়ি"],1],
+
+["‘চল্’ কোন ধরনের ধাতু?",
+["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],0],
+
+["‘নাচানো’ কোন ধরনের ধাতু?",
+["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
+
+["‘ঘুমানো’ ক্রিয়ার মূল ধাতু কোনটি?",
+["ঘুম","ঘুমানো","ঘুমায়","ঘুমিয়ে"],0],
+
+["ধাতুর সঙ্গে কী যুক্ত হয়ে ক্রিয়াপদ গঠিত হয়?",
+["উপসর্গ","সমাস","ক্রিয়া বিভক্তি","অনুসর্গ"],2],
+
+["‘করছি’ ক্রিয়ার ধাতু কোনটি?",
+["করছি","কর্","ছি","করি"],1],
+
+["‘খাওয়ানো’ কোন ধরনের ধাতু?",
+["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
+
+["নামধাতু কাকে বলে?",
+["বিশেষ্য বা বিশেষণ থেকে গঠিত ধাতু",
+"মৌলিক ধাতু","প্রযোজক ধাতু","বিদেশি ধাতু"],0],
+
+["‘বক্’ কোন ধরনের ধাতু?",
+["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],0],
+
+["‘দেখ্’ কোন ধরনের ধাতু?",
+["প্রযোজক","মৌলিক","নামধাতু","যৌগিক"],1],
+
+["‘পড়ানো’ কোন ধরনের ধাতু?",
+["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
+
+["‘জুতানো’ কোন ধরনের ধাতু?",
+["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],2],
+
+["প্রযোজক ধাতু কী বোঝায়?",
+["অন্যকে দিয়ে কাজ করানো",
+"নিজে কাজ করা","কাজের নাম","কাজের স্থান"],0],
+
+["‘যা’ কোন ধরনের ধাতু?",
+["প্রযোজক","মৌলিক","নামধাতু","যৌগিক"],1],
+
+["‘শুন্’ কোন ক্রিয়ার ধাতু?",
+["বলা","শোনা","দেখা","লেখা"],1],
+
+["‘লিখিত’ শব্দের মূল ধাতু কোনটি?",
+["লিখ্","লিখিত","লেখক","লিখন"],0],
+
+["‘খেলানো’ কোন ধরনের ধাতু?",
+["মৌলিক","প্রযোজক","নামধাতু","যৌগিক"],1],
+
+["ধাতুর সঙ্গে প্রত্যয় যুক্ত হয়ে কী গঠিত হয়?",
+["শুধু উপসর্গ","ধাতুজ শব্দ","বিভক্তি","সমাস"],1],
+
+["নিচের কোনটি প্রযোজক ধাতুর উদাহরণ?",
+["কর্","যা","খাওয়ানো","লিখ্"],2]
+
 ];
 
-const bnDigits = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const quiz = document.getElementById("quiz");
 
-let timeLeft = 8 * 60;
-let submitted = false;
-let timerInterval;
+questions.forEach((q,i)=>{
+ let html = `<div class="question">
+ <h4>${i+1}. ${q[0]}</h4>`;
 
-function renderQuiz(){
-    const quiz = document.getElementById("quiz");
-    quiz.innerHTML = questions.map((q,i)=>`
-        <div class="question" id="q${i}">
-            <p>${q.q}</p>
-            ${q.o.map((option,j)=>`
-                <label class="option">
-                    <input type="radio" name="question${i}" value="${j}">
-                    ${String.fromCharCode(2453+j)}. ${option}
-                </label>
-            `).join("")}
-        </div>
-    `).join("");
+ q[1].forEach((op,j)=>{
+ html += `
+ <label class="option">
+ <input type="radio" name="q${i}" value="${j}">
+ ${["ক","খ","গ","ঘ"][j]}. ${op}
+ </label>`;
+ });
+
+ html += </div>;
+ quiz.innerHTML += html;
+});
+
+// Timer
+let time = 600;
+let finished = false;
+
+const clock = setInterval(()=>{
+ if(finished) return;
+
+ let min = Math.floor(time/60);
+ let sec = time%60;
+
+ document.getElementById("timer").innerText =
+ String(min).padStart(2,"0")+":"+
+ String(sec).padStart(2,"0");
+
+ if(time <= 0){
+ clearInterval(clock);
+ submitExam();
+ return;
+ }
+
+ time--;
+},1000);
+
+// Submit exam
+function submitExam(){
+
+ if(finished) return;
+
+ finished = true;
+ clearInterval(clock);
+
+ let correct=0;
+ let wrong=0;
+ let unanswered=0;
+
+ let review="";
+
+ questions.forEach((q,i)=>{
+
+ let selected=document.querySelector(
+ input[name="q${i}"]:checked
+ );
+
+ let ans=selected ? Number(selected.value) : -1;
+
+ if(ans===q[2]){
+ correct++;
+ }else if(ans===-1){
+ unanswered++;
+ }else{
+ wrong++;
+ }
+
+ review += `<div class="review">
+ <b>${i+1}. ${q[0]}</b><br>
+ তোমার উত্তর:
+ <span class="${ans===q[2]?'correct':'wrong'}">
+ ${ans===-1?'উত্তর দাওনি':
+ ["ক","খ","গ","ঘ"][ans]+'. '+q[1][ans]}
+ </span><br>
+ সঠিক উত্তর:
+ <span class="correct">
+ ${["ক","খ","গ","ঘ"][q[2]]}. ${q[1][q[2]]}
+ </span>
+ </div>`;
+
+ });
+
+ let score = correct - (wrong*0.5);
+
+ document.querySelectorAll("input").forEach(el=>{
+ el.disabled=true;
+ });
+
+ document.getElementById("submitBtn").disabled=true;
+
+ const result=document.getElementById("result");
+ result.style.display="block";
+
+ result.innerHTML=`
+ <h2>পরীক্ষার ফলাফল</h2>
+ <h1 style="color:#087b51">${score.toFixed(2)} / 30</h1>
+ <p>সঠিক উত্তর: ${correct}</p>
+ <p>ভুল উত্তর: ${wrong}</p>
+ <p>উত্তর দাওনি: ${unanswered}</p>
+ <p>ঋণাত্মক নম্বর: ${(wrong*0.5).toFixed(2)}</p>
+ <hr>
+ <h3>উত্তর পর্যালোচনা</h3>
+ ${review}
+ <br>
+ <button onclick="location.reload()">আবার পরীক্ষা দাও</button>
+ `;
+
+ result.scrollIntoView({behavior:"smooth"});
 }
 
-function updateTimer(){
-    const minutes = Math.floor(timeLeft/60);
-    const seconds = timeLeft%60;
-    document.getElementById("timer").textContent =
-        bnDigits(String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0"));
-
-    if(timeLeft <= 0){
-        clearInterval(timerInterval);
-        submitExam(true);
-        return;
-    }
-    timeLeft--;
-}
-
-function submitExam(auto=false){
-    if(submitted) return;
-
-    if(!auto && !confirm("আপনি কি নিশ্চিতভাবে পরীক্ষা জমা দিতে চান?")) return;
-
-    submitted = true;
-    clearInterval(timerInterval);
-
-    let correct = 0, wrong = 0, unanswered = 0;
-    let details = "";
-
-    questions.forEach((q,i)=>{
-        const selected = document.querySelector(`input[name="question${i}"]:checked`);
-        const userAnswer = selected ? Number(selected.value) : -1;
-
-        if(userAnswer === q.a){
-            correct++;
-        }else if(userAnswer === -1){
-            unanswered++;
-        }else{
-            wrong++;
-        }
-
-        details += `
-            <div class="explanation">
-                <strong>${q.q}</strong><br>
-                আপনার উত্তর:
-                <span class="${userAnswer===q.a?'correct':userAnswer===-1?'':'wrong'}">
-                    ${userAnswer===-1?'উত্তর দেননি':q.o[userAnswer]}
-                </span><br>
-                সঠিক উত্তর: <span class="correct">${q.o[q.a]}</span><br>
-                ব্যাখ্যা: ${q.e}
-            </div>
-        `;
-    });
-
-    const score = correct - (wrong * 0.5);
-    const finalScore = Math.max(0,score);
-
-    document.querySelectorAll("input").forEach(input=>input.disabled=true);
-    document.getElementById("submitBtn").style.display="none";
-
-    const result = document.getElementById("result");
-    result.style.display="block";
-    result.innerHTML = `
-        <h2>পরীক্ষার ফলাফল</h2>
-        <h1 style="color:#0f766e">${bnDigits(finalScore.toFixed(2))} / ২০</h1>
-        <p>সঠিক উত্তর: <strong class="correct">${bnDigits(correct)}</strong></p>
-        <p>ভুল উত্তর: <strong class="wrong">${bnDigits(wrong)}</strong></p>
-        <p>উত্তর দেননি: <strong>${bnDigits(unanswered)}</strong></p>
-        <p>নেগেটিভ মার্ক: ${bnDigits((wrong*0.5).toFixed(2))}</p>
-        <p>সময়: ${auto?'সময় শেষ হয়েছে।':'পরীক্ষা সম্পন্ন হয়েছে।'}</p>
-        <hr>
-        <h3>সঠিক উত্তর ও ব্যাখ্যা</h3>
-        ${details}
-        <button onclick="location.reload()">আবার পরীক্ষা দিন</button>
-    `;
-
-    result.scrollIntoView({behavior:"smooth"});
-}
-
-renderQuiz();
-updateTimer();
-timerInterval = setInterval(updateTimer,1000);
 </script>
-
 </body>
 </html>
